@@ -3,6 +3,7 @@ In large-scale applications, four types of operations are necessary to manage th
 In this unit, we'll build a Goodreads application, and write REST APIs to read the data.
 
 1. Goodreads Application
+   
 Goodreads is a popular website where we can find a lot of books to read. Let's build a similar application where the user can create, read, update and delete a book.
 
 To have cleaner code and for ease of maintenance, programmers divide the code and create different classes to handle different types of responsibilities. 
@@ -15,6 +16,7 @@ Controllers: These are the classes that handle all our HTTP requests.
 Let's create a Spring Boot project/application and name it goodreads.
 
 2. Creating a Model Class
+
 Model class holds the actual data representations. In our case, Book class is the model that is responsible to create book objects and consists of attributes and methods that are required for a book object.
 
 We create a new file Book.java in the goodreads directory, and write Book class in that file.
@@ -24,9 +26,11 @@ Every book consists of an id, name, and an imageUrl. So, let's add these as non-
 To restrict access to the non-static attributes, let's declare them as private and provide getters and setters to access these attributes.
 
 3. Creating Service and Controller Classes
+   
 We have to create a service class that holds the logic and a controller class to handle the HTTP requests.
 
 3.1 Creating Service Class
+
 In our case, the service class holds the logic of creating, reading, updating and deleting the books.
 
 Let's create a service class BookService in a new file BookService.java.
@@ -40,9 +44,11 @@ In the above code, the constructor BookService creates two books whenever it is 
 Now, we have to create a controller class to handle all our HTTP requests.
 
 3.2 Creating Controller Class
+
 Let's create a controller class BookController in a new file BookController.java.
 
 4. Getting Books
+   
 To get the list of all books, we need to write the logic to get all the books from the hmap.
 
 Let's create an interface for consistency and abstraction across the services. The interface will provide standardized methods for managing books in the service classes to implement.
@@ -60,6 +66,7 @@ In the above code, the HashMap method values() returns a collection of objects o
 We have also used a @Override annotation in our code.
 
 Note
+
 In Java, the @Override annotation is used to indicate that a method is intended to override a method in a superclass
 
 It helps ensure the correct method is being overridden and improves code clarity.
@@ -71,6 +78,7 @@ So, let's create a get() method that handles the HTTP GET request to the path as
 File: BookController.java
 
 5. Getting a Specific Book
+   
 In the real world, we may find use cases where we want to get data of a specific item. In our case, let's say we want to get the details of a specific book.
 
 To get a specific book, we need to write the logic to get a specific book from the hmap.
